@@ -2,7 +2,7 @@
 
 # Course : Big Data Analytic
 
-- supervisor : Chen sovan
+- supervisor : Chen Sovann
 
 # Member
 

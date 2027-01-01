@@ -1,0 +1,39 @@
+{
+  "source_rows": 119390,
+  "source_columns": 32,
+  "invalid_arrival_dates": 0,
+  "missing_children_filled_zero": 4,
+  "negative_adr_rows": 1,
+  "zero_guest_rows": 180,
+  "clean_rows": 119209,
+  "excluded_rows": 181,
+  "baseline_model": {
+    "model": "class-weighted logistic regression",
+    "test_rows": 23842,
+    "roc_auc": 0.8334,
+    "brier_score": 0.1555,
+    "predictors": [
+      "hotel",
+      "lead_time",
+      "arrival_date_year",
+      "arrival_date_month_num",
+      "total_nights",
+      "adults",
+      "children",
+      "babies",
+      "market_segment",
+      "distribution_channel",
+      "deposit_type",
+      "customer_type",
+      "is_repeated_guest",
+      "previous_cancellations",
+      "booking_changes",
+      "adr",
+      "total_of_special_requests"
+    ],
+    "target_leakage_excluded": [
+      "reservation_status",
+      "reservation_status_date"
+    ]
+  }
+}

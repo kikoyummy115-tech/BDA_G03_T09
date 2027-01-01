@@ -1,0 +1,20 @@
+field,description,type,notes
+booking_id,Generated unique row identifier,integer,ETL sequence; not original source ID
+hotel,Hotel property type,text,City Hotel or Resort Hotel
+is_canceled,Whether reservation was canceled,binary,1 canceled and 0 not canceled
+lead_time,Days between booking entry and arrival,integer,days
+arrival_date,Constructed arrival date,date,year month and day combined
+total_nights,Weekend plus weekday nights,integer,nights
+total_guests,Adults plus children plus babies,numeric,children missing values filled as zero
+adr,Average daily rate,numeric,Source monetary unit/currency not explicitly stated
+total_booking_value,ADR multiplied by total nights,numeric,Revenue proxy; not accounting revenue
+market_segment,Market segment,text,Unknown where missing
+distribution_channel,Booking distribution channel,text,Unknown where missing
+deposit_type,Deposit policy category,text,Unknown where missing
+customer_type,Customer type,text,Unknown where missing
+previous_cancellations,Prior cancellations for customer,integer,Historical feature
+total_of_special_requests,Number of special requests,integer,count
+booking_status,Derived cancellation label,text,Calculated in analytical view
+lead_time_band,Derived lead time grouping,text,Calculated in analytical view
+stay_length_band,Derived length-of-stay grouping,text,Calculated in analytical view
+booking_revenue_proxy,ADR multiplied by nights,numeric,Calculated column; not guaranteed realized revenue

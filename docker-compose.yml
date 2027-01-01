@@ -1,0 +1,41 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: hotel_postgres
+    environment:
+      POSTGRES_DB: hotel_analytics
+      POSTGRES_USER: hotel_user
+      POSTGRES_PASSWORD: hotel_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - hotel_pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel_user -d hotel_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  superset:
+    build:
+      context: .
+      dockerfile: Dockerfile.superset
+    image: hotel-superset:custom
+    container_name: hotel_superset
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SUPERSET_SECRET_KEY: "replace-this-with-a-long-random-secret"
+      TALISMAN_ENABLED: "false"
+    ports:
+      - "8088:8088"
+    command: >
+      /bin/sh -c "superset db upgrade &&
+      (superset fab create-admin --username admin --firstname Hotel --lastname Analyst --email admin@example.com --password admin || true) &&
+      superset init &&
+      /usr/bin/run-server.sh"
+
+volumes:
+  hotel_pgdata:

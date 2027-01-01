@@ -1,0 +1,1 @@
+Run `python etl/run_etl.py` after placing the source CSV in data/raw. The ETL creates cleaned CSV, 1,000-row sample, model scores, model artifact, and ETL report. Set DATABASE_URL to load the cleaned fact and holdout scores into Postgres.
